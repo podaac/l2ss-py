@@ -1,0 +1,205 @@
+{
+  "Identification": "l2ss_config_for_imagenator",
+  "Version": 1,
+  "CollectionShortNamePath": [
+    "/HDF5_GLOBAL/short_name",
+    "/NC_GLOBAL/short_name",
+    "/Metadata/DatasetIdentification/shortName",
+    "/METADATA/DatasetIdentification/shortName",
+    "/Metadata/SeriesIdentification/shortName",
+    "/METADATA/SeriesIdentification/shortName",
+    "/HDF5_GLOBAL/id",
+    "/NC_GLOBAL/id",
+    "short_name",
+    "ShortName"
+  ],
+  "Mission": {
+    "TEMPO_.+": "TEMPO",
+    "SWOT_L2_.+": "SWOT",
+    "AVHRRF_STAR": "AVHRR"
+  },
+  "MetadataOverrides": [
+    {
+      "Applicability": {
+        "Mission": "TEMPO",
+        "ShortNamePath": "^TEMPO_HCHO_L2_V04$",
+        "VariablePattern": "^/product/vertical_column$"
+      },
+      "Attributes": [
+        {
+          "Name": "ancillary_variables",
+          "Value": "/product/main_data_quality_flag, /support_data/eff_cloud_fraction, /geolocation/solar_zenith_angle"
+        }
+      ],
+      "_Description": "Include supplemental variables for /product/vertical_column as ancillary variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "TEMPO",
+        "ShortNamePath": "^TEMPO_NO2_L2_V04$",
+        "VariablePattern": "^/product/vertical_column_troposphere$"
+      },
+      "Attributes": [
+        {
+          "Name": "ancillary_variables",
+          "Value": "/product/main_data_quality_flag, /support_data/eff_cloud_fraction, /geolocation/solar_zenith_angle"
+        }
+      ],
+      "_Description": "Include supplemental variables for /product/vertical_column_troposphere as ancillary variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "TEMPO",
+        "ShortNamePath": "^TEMPO_NO2_L2_V04$",
+        "VariablePattern": "^/product/vertical_column_stratosphere$"
+      },
+      "Attributes": [
+        {
+          "Name": "ancillary_variables",
+          "Value": "/product/main_data_quality_flag, /geolocation/solar_zenith_angle"
+        }
+      ],
+      "_Description": "Include supplemental variables for /product/vertical_column_stratosphere as ancillary variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "TEMPO",
+        "ShortNamePath": "^TEMPO_CLDO4_L2_V04$",
+        "VariablePattern": "^/product/cloud_fraction$"
+      },
+      "Attributes": [
+        {
+          "Name": "ancillary_variables",
+          "Value": "/geolocation/solar_zenith_angle"
+        }
+      ],
+      "_Description": "Include supplemental variables for /product/cloud_fraction as ancillary variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "TEMPO",
+        "ShortNamePath": "^TEMPO_CLDO4_L2_V04$",
+        "VariablePattern": "^/product/cloud_pressure$"
+      },
+      "Attributes": [
+        {
+          "Name": "ancillary_variables",
+          "Value": "/geolocation/solar_zenith_angle"
+        }
+      ],
+      "_Description": "Include supplemental variables for /product/cloud_pressure as ancillary variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "TEMPO",
+        "ShortNamePath": "^TEMPO_O3TOT_L2_V04$",
+        "VariablePattern": "^/product/column_amount_o3$"
+      },
+      "Attributes": [
+        {
+          "Name": "ancillary_variables",
+          "Value": "/geolocation/solar_zenith_angle, /geolocation/viewing_zenith_angle, /product/quality_flag"
+        }
+      ],
+      "_Description": "Include supplemental variables for /product/column_amount_o3 as ancillary variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "TEMPO",
+        "ShortNamePath": "^TEMPO_O3TOT_L2_V04$",
+        "VariablePattern": "^/product/fc$"
+      },
+      "Attributes": [
+        {
+          "Name": "ancillary_variables",
+          "Value": "/geolocation/solar_zenith_angle"
+        }
+      ],
+      "_Description": "Include supplemental variables for /product/fc as ancillary variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "TEMPO",
+        "ShortNamePath": "^TEMPO_O3TOT_L2_V04$",
+        "VariablePattern": "^/product/uv_aerosol_index$"
+      },
+      "Attributes": [
+        {
+          "Name": "ancillary_variables",
+          "Value": "/geolocation/solar_zenith_angle, /geolocation/viewing_zenith_angle"
+        }
+      ],
+      "_Description": "Include supplemental variables for /product/uv_aerosol_index as ancillary variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "TEMPO",
+        "ShortNamePath": "^TEMPO_O3PROF_L2_V04$",
+        "VariablePattern": "^/product/total_ozone_column$"
+      },
+      "Attributes": [
+        {
+          "Name": "ancillary_variables",
+          "Value": "/support_data/eff_cloud_fraction, /geolocation/solar_zenith_angle, /geolocation/viewing_zenith_angle, /qa_statistics/fit_RMS, /qa_statistics/avg_residuals, /qa_statistics/exit_status"
+        }
+      ],
+      "_Description": "Include supplemental variables for /product/total_ozone_column as ancillary variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "TEMPO",
+        "ShortNamePath": "^TEMPO_O3PROF_L2_V04$",
+        "VariablePattern": "^/product/troposphere_ozone_column$"
+      },
+      "Attributes": [
+        {
+          "Name": "ancillary_variables",
+          "Value": "/support_data/eff_cloud_fraction, /geolocation/solar_zenith_angle, /geolocation/viewing_zenith_angle, /qa_statistics/fit_RMS, /qa_statistics/avg_residuals, /qa_statistics/exit_status"
+        }
+      ],
+      "_Description": "Include supplemental variables for /product/troposphere_ozone_column as ancillary variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "SWOT",
+        "ShortNamePath": "^SWOT_L2_LR_SSH$",
+        "VariablePattern": "^/ssh_karin$"
+      },
+      "Attributes": [
+        {
+          "Name": "ancillary_variables",
+          "Value": "/ssh_karin_qual, /height_cor_xover_qual, /height_cor_xover"
+        }
+      ],
+      "_Description": "Include supplemental variables for /ssh_karin as ancillary variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "SWOT",
+        "ShortNamePath": "^SWOT_L2_LR_SSH$",
+        "VariablePattern": "^/ssha_karin$"
+      },
+      "Attributes": [
+        {
+          "Name": "ancillary_variables",
+          "Value": "/ssha_karin_qual, /height_cor_xover_qual, /height_cor_xover"
+        }
+      ],
+      "_Description": "Include supplemental variables for /ssha_karin as ancillary variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "AVHRR",
+        "ShortNamePath": "^AVHRRF_STAR$",
+        "VariablePattern": "^/sea_surface_temperature$"
+      },
+      "Attributes": [
+        {
+          "Name": "ancillary_variables",
+          "Value": "/quality_level"
+        }
+      ],
+      "_Description": "Include supplemental variables for /sea_surface_temperature as ancillary variables."
+    }
+  ]
+}

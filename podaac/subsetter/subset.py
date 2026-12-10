@@ -287,6 +287,8 @@ def subset(
     vertical_var: str = None,
     vertical_min: float = None,
     vertical_max: float = None,
+    short_name: str = None,
+    use_varinfo: bool = False,
 ) -> np.ndarray | None:
     """
     Subset a given NetCDF file given a bounding box
@@ -351,6 +353,16 @@ def subset(
         Minimum value for vertical subsetting (inclusive)
     vertical_max : float, optional
         Maximum value for vertical subsetting (inclusive)
+    short_name : str, optional
+        Collection short name, passed to earthdata-varinfo so
+        collection-specific overrides in config/l2ss_config_imagenator.json
+        apply. If not provided, varinfo tries to read it from the granule's
+        metadata. Only used when ``use_varinfo`` is True.
+    use_varinfo : bool, optional
+        If True, use earthdata-varinfo during variable subsetting to also keep
+        the variables a requested variable references (bounds, grid_mapping,
+        ancillary_variables, cell_measures, and collection-specific overrides).
+        Defaults to False.
 
     # clean up time variable in SNDR before decode_times
     # SNDR.AQUA files have ascending node time blank
@@ -474,11 +486,13 @@ def subset(
 
             keep_coords = coordinate_utils.collect_coordinate_variables(dataset, keep_variables)
 
-            # Augment with CF-reference dependencies (bounds, grid_mapping,
+            # Optionally augment with CF-reference dependencies (bounds, grid_mapping,
             # ancillary_variables, cell_measures, ...) resolved by earthdata-varinfo.
-            varinfo_required = variables_utils.get_varinfo_required_variables(
-                file_to_subset, keep_variables, all_vars
-            )
+            varinfo_required = set()
+            if use_varinfo:
+                varinfo_required = variables_utils.get_varinfo_required_variables(
+                    file_to_subset, keep_variables, all_vars, short_name=short_name
+                )
 
             keep_set = set(keep_variables) | keep_coords | varinfo_required
 

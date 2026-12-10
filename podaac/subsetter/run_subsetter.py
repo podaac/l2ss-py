@@ -77,6 +77,20 @@ def parse_args(args: list) -> tuple:
     parser.add_argument(
         "--vertical-max", type=float, default=None, help="Maximum value for vertical subsetting (inclusive)"
     )
+    parser.add_argument(
+        "--use-varinfo",
+        default=False,
+        action="store_true",
+        help="If provided, use earthdata-varinfo during variable subsetting to also keep variables referenced by "
+        "the requested variables (bounds, grid_mapping, ancillary_variables, cell_measures, ...)",
+    )
+    parser.add_argument(
+        "--short-name",
+        type=str,
+        default=None,
+        help="Collection short name, used for collection-specific variable-dependency "
+        "overrides when --use-varinfo is set. If omitted, it is read from the granule's metadata when possible",
+    )
 
     args = parser.parse_args(args=args)
     bbox = np.array([[args.bbox[0], args.bbox[2]], [args.bbox[1], args.bbox[3]]])
@@ -94,6 +108,8 @@ def parse_args(args: list) -> tuple:
         args.vertical_var,
         args.vertical_min,
         args.vertical_max,
+        args.short_name,
+        args.use_varinfo,
     )
 
 
@@ -114,6 +130,8 @@ def run_subsetter(args: list) -> None:
         vertical_var,
         vertical_min,
         vertical_max,
+        short_name,
+        use_varinfo,
     ) = parse_args(args)
 
     logging.info("Executing subset on %s...", input_file)
@@ -131,6 +149,8 @@ def run_subsetter(args: list) -> None:
         vertical_var=vertical_var,
         vertical_min=vertical_min,
         vertical_max=vertical_max,
+        short_name=short_name,
+        use_varinfo=use_varinfo,
     )
     logging.info("Subset complete. Result in %s", output_file)
 

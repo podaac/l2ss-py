@@ -7,10 +7,13 @@ Utility functions to get variables and normalize variables for a granule files.
 """
 
 import logging
+from pathlib import Path
 
 import xarray as xr
 
 logger = logging.getLogger(__name__)
+
+VARINFO_CONFIG_FILE = Path(__file__).resolve().parents[1] / "config" / "l2ss_config_imagenator.json"
 
 
 def get_vars_with_paths(tree: xr.DataTree) -> set[str]:
@@ -171,7 +174,9 @@ def get_varinfo_required_variables(
         # Imported lazily so a varinfo import error never breaks subsetting.
         from varinfo import VarInfoFromNetCDF4  # pylint: disable=import-outside-toplevel
 
-        var_info = VarInfoFromNetCDF4(file_to_subset, short_name=short_name)
+        var_info = VarInfoFromNetCDF4(
+            file_to_subset, short_name=short_name, config_file=str(VARINFO_CONFIG_FILE)
+        )
         required = var_info.get_required_variables(set(requested_variables))
     except Exception as err:  # pylint: disable=broad-except
         logger.warning("earthdata-varinfo required-variable resolution failed: %s", err)

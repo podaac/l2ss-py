@@ -49,3 +49,25 @@ def test_run_subsetter():
         assert call_args['min_time'] == '2015-07-02T09:00:00'
         assert call_args['max_time'] == '2015-07-02T10:00:00'
         assert call_args['cut']
+
+
+def test_run_subsetter_short_name():
+    """--short-name is passed through to subset, and defaults to None."""
+    with patch('podaac.subsetter.subset.subset') as mock_subsetter:
+        run_subsetter.run_subsetter(['input.nc', 'output.nc'])
+        assert mock_subsetter.call_args_list[0][1]['short_name'] is None
+
+    with patch('podaac.subsetter.subset.subset') as mock_subsetter:
+        run_subsetter.run_subsetter(['input.nc', 'output.nc', '--short-name', 'TEST_COLLECTION'])
+        assert mock_subsetter.call_args_list[0][1]['short_name'] == 'TEST_COLLECTION'
+
+
+def test_run_subsetter_use_varinfo():
+    """--use-varinfo is passed through to subset, and defaults to False."""
+    with patch('podaac.subsetter.subset.subset') as mock_subsetter:
+        run_subsetter.run_subsetter(['input.nc', 'output.nc'])
+        assert mock_subsetter.call_args_list[0][1]['use_varinfo'] is False
+
+    with patch('podaac.subsetter.subset.subset') as mock_subsetter:
+        run_subsetter.run_subsetter(['input.nc', 'output.nc', '--use-varinfo'])
+        assert mock_subsetter.call_args_list[0][1]['use_varinfo'] is True

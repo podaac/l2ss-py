@@ -440,3 +440,78 @@ def test_service_invoke_vertical_dimension(mock_environ, temp_dir, test_env_vars
     arr = ds_out['temperature'].values
     assert np.any((arr >= 10) & (arr <= 30)), "There should be values between 10 and 30"
     ds_out.close()
+
+
+@pytest.mark.parametrize("short_name, extra_args, expected_use_varinfo", [
+    ("TEST_COLLECTION_V1", {"use_varinfo": True}, True),
+    ("TEST_COLLECTION_V1", {"use_varinfo": "true"}, True),
+    ("TEST_COLLECTION_V1", {"use_varinfo": False}, False),
+    (None, None, False),
+])
+def test_service_passes_short_name_and_use_varinfo(
+        mock_environ, temp_dir, test_env_vars, harmony_message_base, short_name, extra_args, expected_use_varinfo):
+    """The Harmony source's shortName is passed to subset() as short_name."""
+    import os
+    from datetime import datetime
+
+    import numpy as np
+    import xarray as xr
+    from harmony_service_lib.message import Message
+
+    import podaac.subsetter.subset_harmony as sh
+    from podaac.subsetter import subset as subset_module
+    from podaac.subsetter.subset_harmony import L2SubsetterService
+
+    lat = np.linspace(-90, 90, 4)
+    lon = np.linspace(-180, 180, 6)
+    ds = xr.Dataset(
+        {"temperature": (("lat", "lon"), np.random.rand(4, 6))},
+        coords={"lat": lat, "lon": lon},
+    )
+    nc_path = os.path.join(temp_dir, "short_name_test.nc")
+    ds.to_netcdf(nc_path)
+
+    bbox = [-180, -90, 180, 90]
+    item = pystac.Item(
+        id="short-name-test",
+        geometry={"type": "Polygon", "coordinates": [[
+            [bbox[0], bbox[1]], [bbox[0], bbox[3]], [bbox[2], bbox[3]], [bbox[2], bbox[1]], [bbox[0], bbox[1]]
+        ]]},
+        bbox=bbox,
+        datetime=datetime.strptime("2025-03-06T00:48:19Z", "%Y-%m-%dT%H:%M:%SZ"),
+        properties={},
+    )
+    item.add_asset("data", pystac.Asset(href=nc_path, media_type="application/x-netcdf4", roles=["data"]))
+
+    harmony_message = harmony_message_base.copy()
+    source = {
+        "collection": "test-collection",
+        "variables": [{"id": "V0001-EXAMPLE", "name": "temperature", "type": "SCIENCE"}],
+        "coordinateVariables": [
+            {"id": "V0001-EXAMPLE", "name": "lat", "type": "COORDINATE", "subtype": "LATITUDE"},
+            {"id": "V0001-EXAMPLE", "name": "lon", "type": "COORDINATE", "subtype": "LONGITUDE"},
+        ],
+    }
+    if short_name:
+        source["shortName"] = short_name
+    harmony_message["sources"] = [source]
+    harmony_message["subset"]["bbox"] = bbox
+    if extra_args is not None:
+        harmony_message["extraArgs"] = extra_args
+
+    catalog = pystac.Catalog(id="test-catalog", description="Test catalog")
+    catalog.add_item(item)
+    message = Message(harmony_message)
+    service = L2SubsetterService(message, catalog=catalog)
+
+    with patch.object(sh, "download", lambda href, *a, **k: href), \
+            patch.object(sh, "stage", lambda output_file, staged_filename, mime, **k: output_file), \
+            patch.object(sh, "generate_output_filename", lambda href, ext, **ops: "output.nc"), \
+            patch.object(subset_module, "subset", wraps=subset_module.subset) as spy:
+        service.process_item(item, message.sources[0])
+
+    assert spy.call_args.kwargs["use_varinfo"] is expected_use_varinfo
+    if short_name:
+        assert spy.call_args.kwargs["short_name"] == short_name
+    else:
+        assert "short_name" not in spy.call_args.kwargs

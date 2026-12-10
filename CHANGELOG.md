@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
+- Added opt-in `use_varinfo` (CLI `--use-varinfo`; Harmony extra argument `use_varinfo`), off by default, to keep CF-referenced variables via `earthdata-varinfo` when subsetting variables. Added optional `short_name` (CLI `--short-name`; set from the Harmony source in the service) so collection-specific `earthdata-varinfo` overrides in `config/l2ss_config_imagenator.json` apply when subsetting variables.
 ### Changed
 ### Deprecated
 ### Removed

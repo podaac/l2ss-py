@@ -1,0 +1,1451 @@
+{
+  "Identification": "hoss_config",
+  "Version": 24,
+  "CollectionShortNamePath": [
+    "/HDF5_GLOBAL/short_name",
+    "/NC_GLOBAL/short_name",
+    "/Metadata/DatasetIdentification/shortName",
+    "/METADATA/DatasetIdentification/shortName",
+    "/Metadata/SeriesIdentification/shortName",
+    "/METADATA/SeriesIdentification/shortName",
+    "/HDF5_GLOBAL/id",
+    "/NC_GLOBAL/id",
+    "short_name",
+    "ShortName"
+  ],
+  "Mission": {
+    "ATL\\d{2}": "ICESat2",
+    "GEDI_L[1234][AB]|GEDI0[1234]_[AB]": "GEDI",
+    "SPL[1234].+": "SMAP",
+    "VIIRS_NPP-.+-L2P": "VIIRS_PO",
+    "M2T1NXSLV": "MERRA-2",
+    "M2I3NPASM": "MERRA-2",
+    "ABoVE_ForestDisturbance_Agents_1924": "ABoVE",
+    "NorthSlope_NEE_TVPRM_1920": "ABoVE",
+    "TEMPO_.+": "TEMPO"
+  },
+  "ExcludedScienceVariables": [
+    {
+      "Applicability": {
+        "Mission": "ICESat2"
+      },
+      "VariablePattern": [
+        "/quality_assessment/.*",
+        "/orbit_info/.*",
+        "/atlas_impulse_response/.*"
+      ]
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FTA"
+      },
+      "VariablePattern": [
+          "/Freeze_Thaw_Retrieval_Data/(freeze_reference_date|thaw_reference_date)"
+      ]
+    }
+  ],
+  "RequiredVariables": [
+    {
+      "Applicability": {
+        "Mission": "GEDI"
+      },
+      "VariablePattern": [
+        ".*shot_number"
+      ]
+    }
+  ],
+  "MetadataOverrides": [
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL4CMDL",
+        "VariablePattern": "/(EC|GEO|GPP|NEE|QA|RH|SOC)/.*"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "/EASE2_global_projection"
+        }
+      ],
+      "_Description": "Nested variables omit leading slash for grid_mapping"
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL4SMAU",
+        "VariablePattern": "/(Analysis_Data|Forecast_Data|Observations_Data)/.*"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "/EASE2_global_projection"
+        }
+      ],
+      "_Description": "Nested variables omit leading slash for grid_mapping"
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL4SMGP",
+        "VariablePattern": "/Geophysical_Data/.*"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "/EASE2_global_projection"
+        }
+      ],
+      "_Description": "Nested variables omit leading slash for grid_mapping"
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL4SMLM",
+        "VariablePattern": "/Land-Model-Constants_Data/.*"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "/EASE2_global_projection"
+        }
+      ],
+      "_Description": "Nested variables omit leading slash for grid_mapping"
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FTP$",
+        "VariablePattern": "(?i).*global.*"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "/EASE2_global_projection_36km"
+        }
+      ],
+      "_Description": "SMAP L3 collections omit global grid mapping information"
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FTP_E",
+        "VariablePattern": "(?i).*global.*"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "/EASE2_global_projection_9km"
+        }
+      ],
+      "_Description": "SMAP L3 collections omit global grid mapping information"
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FTP$",
+        "VariablePattern": "/Freeze_Thaw_Retrieval_Data_Polar/.*"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "/EASE2_polar_projection_36km"
+        }
+      ],
+      "_Description": "SMAP L3 collections omit polar grid mapping information"
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FTP_E",
+        "VariablePattern": "/Freeze_Thaw_Retrieval_Data_Polar/.*"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "/EASE2_polar_projection_9km"
+        }
+      ],
+      "_Description": "SMAP L3 collections omit polar grid mapping information"
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SMP_E",
+        "VariablePattern": "/Soil_Moisture_Retrieval_Data_(A|P)M/.*"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "/EASE2_global_projection_9km"
+        }
+      ],
+      "_Description": "SMAP L3 collections omit global grid mapping information"
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SMP_E",
+        "VariablePattern": "/Soil_Moisture_Retrieval_Data_Polar_(A|P)M/.*"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "/EASE2_polar_projection_9km"
+        }
+      ],
+      "_Description": "SMAP L3 collections omit polar grid mapping information"
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FTA"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "/EASE2_polar_projection_3km"
+        }
+      ],
+      "_Description": "SMAP L3 collections omit polar grid mapping information"
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SMP$"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "/EASE2_global_projection_36km"
+        }
+      ],
+      "_Description": "SMAP L3 collections omit global grid mapping information"
+    },
+      {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SMA$"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "/EASE2_global_projection_3km"
+        }
+      ],
+      "_Description": "SMAP L3 collections omit global grid mapping information"
+    },
+      {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SMAP"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "/EASE2_global_projection_9km"
+        }
+      ],
+      "_Description": "SMAP L3 collections omit global grid mapping information"
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL2SMAP_S"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "/EASE2_global_projection"
+        }
+      ],
+      "_Description": "SMAP L3 collections omit global grid mapping information"
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL2SMAP_S",
+        "VariablePattern": "/EASE2_global_projection"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping_name",
+          "Value": "lambert_cylindrical_equal_area"
+        },
+        {
+          "Name": "standard_parallel",
+          "Value": 30.0
+        },
+        {
+          "Name": "longitude_of_central_meridian",
+          "Value": 0.0
+        },
+        {
+          "Name": "false_easting",
+          "Value": 0.0
+        },
+        {
+          "Name": "false_northing",
+          "Value": 0.0
+        }
+      ],
+      "_Description": "Provide missing global grid mapping attributes for SMAP L3 collections."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SMA$",
+        "VariablePattern": "/EASE2_global_projection_3km"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping_name",
+          "Value": "lambert_cylindrical_equal_area"
+        },
+        {
+          "Name": "standard_parallel",
+          "Value": 30.0
+        },
+        {
+          "Name": "longitude_of_central_meridian",
+          "Value": 0.0
+        },
+        {
+          "Name": "false_easting",
+          "Value": 0.0
+        },
+        {
+          "Name": "false_northing",
+          "Value": 0.0
+        },
+        {
+          "Name": "horizontal_datum_name",
+          "Value": "WGS84"
+        },
+        {
+          "Name": "inverse_flattening",
+          "Value": 298.257223563
+        },
+        {
+          "Name": "semi_major_axis",
+          "Value" : 6378137.0
+        },
+        {
+          "Name": "semi_minor_axis",
+          "Value": 6356752.314245
+        },
+        {
+          "Name": "master_geotransform",
+          "Value": [-17367530.4451615, 3002.6850700487, 0, 7314540.8306386, 0, -3002.6850700487]
+        }
+      ],
+      "_Description": "Provide missing global grid mapping attributes for SMAP L3 collections."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FTP_E|SPL3SMAP|SPL3SMP_E",
+        "VariablePattern": "/EASE2_global_projection_9km"
+      },
+        "Attributes": [
+        {
+          "Name": "grid_mapping_name",
+          "Value": "lambert_cylindrical_equal_area"
+        },
+        {
+          "Name": "standard_parallel",
+          "Value": 30.0
+        },
+        {
+          "Name": "longitude_of_central_meridian",
+          "Value": 0.0
+        },
+        {
+          "Name": "false_easting",
+          "Value": 0.0
+        },
+        {
+          "Name": "false_northing",
+          "Value": 0.0
+        },
+        {
+          "Name": "horizontal_datum_name",
+          "Value": "WGS84"
+        },
+        {
+          "Name": "inverse_flattening",
+          "Value": 298.257223563
+        },
+        {
+          "Name": "semi_major_axis",
+          "Value":  6378137.0
+        },
+        {
+          "Name": "semi_minor_axis",
+          "Value": 6356752.314245
+        },
+        {
+          "Name": "master_geotransform",
+          "Value": [-17367530.4451615, 9008.055210146, 0, 7314540.8306386, 0, -9008.055210146]
+        }
+      ],
+      "_Description": "Provide missing polar grid mapping attributes for SMAP L3 collections."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FTP$|SPL3SMP$",
+        "VariablePattern": "/EASE2_global_projection_36km"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping_name",
+          "Value": "lambert_cylindrical_equal_area"
+        },
+        {
+          "Name": "standard_parallel",
+          "Value": 30.0
+        },
+        {
+          "Name": "longitude_of_central_meridian",
+          "Value": 0.0
+        },
+        {
+          "Name": "false_easting",
+          "Value": 0.0
+        },
+        {
+          "Name": "false_northing",
+          "Value": 0.0
+        },
+        {
+          "Name": "horizontal_datum_name",
+          "Value": "WGS84"
+        },
+        {
+          "Name": "inverse_flattening",
+          "Value": 298.257223563
+        },
+        {
+          "Name": "semi_major_axis",
+          "Value": 6378137.0
+        },
+        {
+          "Name": "semi_minor_axis",
+          "Value": 6356752.314245
+        },
+        {
+          "Name": "master_geotransform",
+          "Value": [-17367530.4451615, 36032.22084058, 0, 7314540.8306386, 0, -36032.22084058]
+        }
+      ],
+      "_Description": "Provide missing global grid mapping attributes for SMAP L3 collections."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FTA",
+        "VariablePattern": "/EASE2_polar_projection_3km"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping_name",
+          "Value": "lambert_azimuthal_equal_area"
+        },
+        {
+          "Name": "longitude_of_projection_origin",
+          "Value": 0.0
+        },
+        {
+          "Name": "latitude_of_projection_origin",
+          "Value": 90.0
+        },
+        {
+          "Name": "false_easting",
+          "Value": 0.0
+        },
+        {
+          "Name": "false_northing",
+          "Value": 0.0
+        },
+        {
+          "Name": "master_geotransform",
+          "Value": [-9000000, 3000, 0, 9000000, 0, -3000]
+        },
+        {
+          "Name": "geographic_spatial_extent",
+          "Value": [-180.0, 0, 180.0, 90.0]
+        }
+      ],
+      "_Description": "Provide missing polar grid mapping attributes for SMAP L3 collections."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FTP_E|SPL3SMP_E",
+        "VariablePattern": "/EASE2_polar_projection_9km"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping_name",
+          "Value": "lambert_azimuthal_equal_area"
+        },
+        {
+          "Name": "longitude_of_projection_origin",
+          "Value": 0.0
+        },
+        {
+          "Name": "latitude_of_projection_origin",
+          "Value": 90.0
+        },
+        {
+          "Name": "false_easting",
+          "Value": 0.0
+        },
+        {
+          "Name": "false_northing",
+          "Value": 0.0
+        },
+        {
+          "Name": "master_geotransform",
+          "Value": [-9000000, 9000, 0, 9000000, 0, -9000]
+        },
+        {
+          "Name": "geographic_spatial_extent",
+          "Value": [-180.0, 0, 180.0, 90.0]
+        }
+      ],
+      "_Description": "Provide missing polar grid mapping attributes for SMAP L3 collections."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FTP$",
+        "VariablePattern": "/EASE2_polar_projection_36km"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping_name",
+          "Value": "lambert_azimuthal_equal_area"
+        },
+        {
+          "Name": "longitude_of_projection_origin",
+          "Value": 0.0
+        },
+        {
+          "Name": "latitude_of_projection_origin",
+          "Value": 90.0
+        },
+        {
+          "Name": "false_easting",
+          "Value": 0.0
+        },
+        {
+          "Name": "false_northing",
+          "Value": 0.0
+        },
+        {
+          "Name": "master_geotransform",
+          "Value": [-9000000, 36000, 0, 9000000, 0, -36000]
+        },
+        {
+          "Name": "geographic_spatial_extent",
+          "Value": [-180.0, 0, 180.0, 90.0]
+        }
+      ],
+      "_Description": "Provide missing polar grid mapping attributes for SMAP L3 collections."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FT(A|P|P_E)",
+        "VariablePattern": "/Freeze_Thaw_Retrieval_Data_Polar/(latitude|longitude).*"
+      },
+      "Attributes": [
+        {
+          "Name": "_FillValue",
+          "Value": "-9999.0"
+        }
+      ],
+      "_Description": "Ensure metadata fill value matches what is present in arrays."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SM(A|P|AP|P_E)",
+        "VariablePattern": "/Soil_Moisture_Retrieval_(Data|Data_AM|Data_Polar_AM)/(latitude|longitude).*"
+      },
+      "Attributes": [
+        {
+          "Name": "_FillValue",
+          "Value": "-9999.0"
+        }
+      ],
+      "_Description": "Ensure metadata fill value matches what is present in arrays."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SMP",
+        "VariablePattern": "/Soil_Moisture_Retrieval_Data_PM/.*"
+      },
+      "Attributes": [
+        {
+          "Name": "coordinates",
+          "Value": "/Soil_Moisture_Retrieval_Data_PM/latitude_pm, /Soil_Moisture_Retrieval_Data_PM/longitude_pm"
+        }
+      ],
+      "_Description": "Ensure variables in /Soil_Moisture_Retrieval_Data_PM group point to correct coordinate variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SMP_E",
+        "VariablePattern": "/Soil_Moisture_Retrieval_Data_PM/.*"
+      },
+      "Attributes": [
+        {
+          "Name": "coordinates",
+          "Value": "/Soil_Moisture_Retrieval_Data_PM/latitude_pm, /Soil_Moisture_Retrieval_Data_PM/longitude_pm"
+        }
+      ],
+      "_Description": "Ensure variables in /Soil_Moisture_Retrieval_Data_PM group point to correct coordinate variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SMP_E",
+        "VariablePattern": "/Soil_Moisture_Retrieval_Data_Polar_PM/.*"
+      },
+      "Attributes": [
+        {
+          "Name": "coordinates",
+          "Value": "/Soil_Moisture_Retrieval_Data_Polar_PM/latitude_pm, /Soil_Moisture_Retrieval_Data_Polar_PM/longitude_pm"
+        }
+      ],
+      "_Description": "Ensure variables in /Soil_Moisture_Retrieval_Data_Polar_PM group point to correct coordinate variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SMP",
+        "VariablePattern": "/Soil_Moisture_Retrieval_Data_AM/(lat|long)itude"
+      },
+      "Attributes": [
+        {
+          "Name": "coordinates",
+          "Value": "/Soil_Moisture_Retrieval_Data_AM/latitude, /Soil_Moisture_Retrieval_Data_AM/longitude"
+        }
+      ],
+      "_Description": "Ensure coordinate variables in /Soil_Moisture_Retrieval_Data_AM group have coordinate attributes."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SMP_E",
+        "VariablePattern": "/Soil_Moisture_Retrieval_Data_AM/(lat|long)itude"
+      },
+      "Attributes": [
+        {
+          "Name": "coordinates",
+          "Value": "/Soil_Moisture_Retrieval_Data_AM/latitude, /Soil_Moisture_Retrieval_Data_AM/longitude"
+        }
+      ],
+      "_Description": "Ensure coordinate variables in /Soil_Moisture_Retrieval_Data_AM group have coordinate attributes."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SMP_E",
+        "VariablePattern": "/Soil_Moisture_Retrieval_Data_Polar_AM/(lat|long)itude"
+      },
+      "Attributes": [
+        {
+          "Name": "coordinates",
+          "Value": "/Soil_Moisture_Retrieval_Data_Polar_AM/latitude, /Soil_Moisture_Retrieval_Data_Polar_AM/longitude"
+        }
+      ],
+      "_Description": "Ensure coordinate variables in /Soil_Moisture_Retrieval_Data_Polar_AM group have coordinate attributes."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SM(A|AP)",
+        "VariablePattern": "/Soil_Moisture_Retrieval_Data/(lat|long)itude"
+      },
+      "Attributes": [
+        {
+          "Name": "coordinates",
+          "Value": "/Soil_Moisture_Retrieval_Data/latitude, /Soil_Moisture_Retrieval_Data/longitude"
+        }
+      ],
+      "_Description": "Ensure coordinate variables in /Soil_Moisture_Retrieval_Data group have coordinate attributes."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL2SMAP_S",
+        "VariablePattern": "/Soil_Moisture_Retrieval_Data_1km/(lat|long)itude_1km"
+      },
+      "Attributes": [
+        {
+          "Name": "coordinates",
+          "Value": "/Soil_Moisture_Retrieval_Data_1km/latitude_1km, /Soil_Moisture_Retrieval_Data_1km/longitude_1km"
+        }
+      ],
+      "_Description": "Ensure coordinate variables in /Soil_Moisture_Retrieval_Data_1km group have coordinate attributes."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL2SMAP_S",
+        "VariablePattern": "/Soil_Moisture_Retrieval_Data_3km/(lat|long)itude_3km"
+      },
+      "Attributes": [
+        {
+          "Name": "coordinates",
+          "Value": "/Soil_Moisture_Retrieval_Data_3km/latitude_3km, /Soil_Moisture_Retrieval_Data_3km/longitude_3km"
+        }
+      ],
+      "_Description": "Ensure coordinate variables in /Soil_Moisture_Retrieval_Data_3km group have coordinate attributes."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FTA",
+        "VariablePattern": "/Freeze_Thaw_Retrieval_Data/(lat|long)itude"
+      },
+      "Attributes": [
+        {
+          "Name": "coordinates",
+          "Value": "/Freeze_Thaw_Retrieval_Data/latitude, /Freeze_Thaw_Retrieval_Data/longitude"
+        }
+      ],
+      "_Description": "Ensure coordinate variables in /Freeze_Thaw_Retrieval_Data group have coordinate attributes."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FT(P|P_E)",
+        "VariablePattern": "/Freeze_Thaw_Retrieval_Data_Global/(lat|long)itude"
+      },
+      "Attributes": [
+        {
+          "Name": "coordinates",
+          "Value": "/Freeze_Thaw_Retrieval_Data_Global/latitude, /Freeze_Thaw_Retrieval_Data_Global/longitude"
+        }
+      ],
+      "_Description": "Ensure coordinate variables in /Freeze_Thaw_Retrieval_Data_Global group have coordinate attributes."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FT(P|P_E)",
+        "VariablePattern": "/Freeze_Thaw_Retrieval_Data_Polar/(latitude|longitude)"
+      },
+      "Attributes": [
+        {
+          "Name": "coordinates",
+          "Value": "/Freeze_Thaw_Retrieval_Data_Polar/latitude, /Freeze_Thaw_Retrieval_Data_Polar/longitude"
+        }
+      ],
+      "_Description": "Ensure coordinate variables in /Freeze_Thaw_Retrieval_Data_Polar group have coordinate attributes."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FT(A|P|P_E)",
+        "VariablePattern": "^/Freeze_Thaw_Retrieval_Data(?:_(Global|Polar))?/(transition_direction$|transition_state_flag$)"
+      },
+      "Attributes": [
+        {
+          "Name": "dimensions",
+          "Value": "y_dim x_dim"
+        }
+      ],
+      "_Description": "Only these fully referenced variables are 2D, with this rule overriding the 3D rule defined broadly for all variables"
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FT(A|P|P_E)",
+        "VariablePattern": "^/Freeze_Thaw_Retrieval_Data(?:_(Global|Polar))?/((?!transition_state_flag$)(?!transition_direction$).)*$|/Radar_Data/.*|/Ancillary_Data/.*"
+      },
+      "Attributes": [
+        {
+          "Name": "dimensions",
+          "Value": "am_pm y_dim x_dim"
+        }
+      ],
+      "_Description": "SMAP L3 data are HDF5 and without dimension settings. Overrides here define the dimensions, a useful reference name, and critically, the dimension order."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SMP",
+        "VariablePattern": ".*landcover.*"
+      },
+      "Attributes": [
+        {
+          "Name": "dimensions",
+          "Value": "y_dim x_dim lc_type"
+        }
+      ],
+      "_Description": "SMAP L3 data are HDF5 and without dimension settings. Overrides here define the dimensions, a useful reference name, and critically, the dimension order."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SMP|SPL3FT(A|P|P_E)",
+        "VariablePattern": ".*/x_dim"
+      },
+      "Attributes": [
+        {
+          "Name": "dimensions",
+          "Value": "x_dim"
+        },
+        {
+          "Name": "Units",
+          "Value": "m"
+        },
+        {
+          "Name": "standard_name",
+          "Value": "projection_x_coordinate"
+        }
+      ],
+      "_Description": "The pseudo-dimension variable is here supplemented with variable attributes (as if it was a dimension variables) to fully specify the X dimension."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SMP|SPL3FT(A|P|P_E)",
+        "VariablePattern": ".*/y_dim"
+      },
+      "Attributes": [
+        {
+          "Name": "dimensions",
+          "Value": "y_dim"
+        },
+        {
+          "Name": "Units",
+          "Value": "m"
+        },
+        {
+          "Name": "standard_name",
+          "Value": "projection_y_coordinate"
+        }
+      ],
+      "_Description": "The pseudo-dimension variable is here supplemented with variable attributes (as if it was a dimension variables) to fully specify the Y dimension."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3FT(A|P|P_E)",
+        "VariablePattern": ".*/am_pm"
+      },
+      "Attributes": [
+        {
+          "Name": "dimensions",
+          "Value": "am_pm"
+        },
+        {
+          "Name": "long_name",
+          "Value": "AM-PM dimension of size 2, 0 => AM, 1=> PM"
+        }
+      ],
+      "_Description": "The pseudo-dimension variable is here supplemented with variable attributes (as if it was a dimension variables) to clarify the dimension name"
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SMP",
+        "VariablePattern": ".*/lc_type"
+      },
+      "Attributes": [
+        {
+          "Name": "dimensions",
+          "Value": "lc_type"
+        },
+        {
+          "Name": "long_name",
+          "Value": "land cover type"
+        }
+      ],
+      "_Description": "The pseudo-dimension variable is here supplemented with variable attributes (as if it was a dimension variable) to clarify the dimension name"
+    },
+    {
+      "Applicability": {
+        "Mission": "ICESat2",
+        "ShortNamePath": "ATL16",
+        "VariablePattern": ".*_grid_(lat|lon)"
+      },
+      "Attributes": [
+        {
+          "Name": "cell_alignment",
+          "Value": "edge"
+        }
+      ],
+      "_Description": "ATL16 has edge-aligned grid cells."
+    },
+    {
+      "Applicability": {
+        "Mission": "ICESat2",
+        "ShortNamePath": "ATL19",
+        "VariablePattern": "/north_polar/crs"
+      },
+      "Attributes": [
+        {
+          "Name": "crs_wkt",
+          "Value": "PROJCS[\"NSIDC Sea Ice Polar Stereographic North\",GEOGCS[\"Unspecified datum based upon the Hughes 1980 ellipsoid\",DATUM[\"Not_specified_based_on_Hughes_1980_ellipsoid\",SPHEROID[\"Hughes 1980\",6378273,298.279411123061,AUTHORITY[\"EPSG\",\"7058\"]],AUTHORITY[\"EPSG\",\"6054\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4054\"]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",70],PARAMETER[\"central_meridian\",-45],PARAMETER[\"scale_factor\",1],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"X\",EAST],AXIS[\"Y\",NORTH],AUTHORITY[\"EPSG\",\"3411\"]]"
+        }
+      ],
+      "_Description": "Remove leading back slash and extra quotation mark in ATL19 for crs_wkt attribute"
+    },
+    {
+      "Applicability": {
+        "Mission": "ICESat2",
+        "ShortNamePath": "ATL20",
+        "VariablePattern": "/daily/day\\d{2}/.+"
+      },
+      "Attributes": [
+        {
+          "Name": "ancillary_variables",
+          "Value": "./delta_time_beg, ./delta_time_end"
+        }
+      ],
+      "_Description": "Include /delta_time_beg and /delta_time_end as ancillary variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL2SMAP_S",
+        "VariablePattern": "/Soil_Moisture_Retrieval_Data_1km/(.*)_1km$"
+
+      },
+      "Attributes": [
+        {
+          "Name": "ancillary_variables",
+          "Value": "/Soil_Moisture_Retrieval_Data_1km/EASE_column_index_1km,/Soil_Moisture_Retrieval_Data_1km/EASE_row_index_1km"
+        }
+      ],
+      "_Description": "Include EASE_column_index_1km and EASE_row_index_1km as ancillary variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL2SMAP_S",
+        "VariablePattern": "/Soil_Moisture_Retrieval_Data_3km/(.*)_3km$"
+      },
+      "Attributes": [
+        {
+          "Name": "ancillary_variables",
+          "Value": "/Soil_Moisture_Retrieval_Data_3km/EASE_column_index_3km,/Soil_Moisture_Retrieval_Data_3km/EASE_row_index_3km"
+        }
+      ],
+      "_Description": "Include EASE_column_index_3km and EASE_row_index_3km as ancillary variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "MERRA-2",
+        "VariablePattern": "/lon"
+      },
+      "Attributes": [
+        {
+          "Name": "valid_range",
+          "Value": [
+            -180.3125,
+            179.6875
+          ]
+        },
+        {
+          "Name": "valid_min",
+          "Value": -180.3125
+        },
+        {
+          "Name": "valid_max",
+          "Value": 179.6875
+        }
+      ],
+      "_Description": "Overwrite valid range, to ensure MERRA-2 grid can be identified as -180 ≤ longitude (degrees east) ≤ 180."
+    },
+    {
+      "Applicability": {
+        "Mission": "MERRA-2",
+        "VariablePattern": "/lat"
+      },
+      "Attributes": [
+        {
+          "Name": "valid_range",
+          "Value": [
+            -90.0,
+            90.0
+          ]
+        },
+        {
+          "Name": "valid_min",
+          "Value": -90.0
+        },
+        {
+          "Name": "valid_max",
+          "Value": 90.0
+        }
+      ],
+      "_Description": "Overwrite latitude valid range from being of order 1e14."
+    },
+    {
+      "Applicability": {
+        "Mission": "MERRA-2",
+        "VariablePattern": "/time"
+      },
+      "Attributes": [
+        {
+          "Name": "valid_range",
+          "Value": [
+            -2147483648,
+            2147483647
+          ]
+        },
+        {
+          "Name": "valid_min",
+          "Value": -2147483647
+        },
+        {
+          "Name": "valid_max",
+          "Value": 2147483647
+        }
+      ]
+    },
+    {
+      "Applicability": {
+        "Mission": "ABoVE",
+        "ShortNamePath": "NorthSlope_NEE_TVPRM_1920",
+        "VariablePattern": "/l(at|on)"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "/crs"
+        }
+      ],
+      "_Description": "Ensure the latitude and longitude dimension variables know their associated grid_mapping variable."
+    },
+    {
+      "Applicability": {
+        "Mission": "ABoVE",
+        "ShortNamePath": "ABoVE_ForestDisturbance_Agents_1924",
+        "VariablePattern": "/l(at|on)"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "/albers_conical_equal_area"
+        }
+      ],
+      "_Description": "Ensure the latitude and longitude dimension variables know their associated grid_mapping variable."
+    },
+    {
+      "Applicability": {
+        "Mission": "ICESat2",
+        "ShortNamePath": "ATL16",
+        "VariablePattern": "/spolar_(asr_obs_grid|lorate_blowing_snow_freq)"
+      },
+      "Attributes": [
+        {
+          "Name": "grid_mapping",
+          "Value": "crs_latlon: spolar_grid_lat crs_latlon: spolar_grid_lon"
+        }
+      ]
+    },
+    {
+      "Applicability": {
+        "Mission": "ICESat2",
+        "ShortNamePath": "ATL0[3-9]|ATL1[023]",
+        "VariablePattern": "/$"
+      },
+      "Attributes": [
+        {
+          "Name": "Data_Organization",
+          "Value": "h5_trajectory"
+        }
+      ]
+    },
+    {
+      "Applicability": {
+        "Mission": "ICESat2",
+        "ShortNamePath": "ATL03",
+        "VariablePattern": "/gt[123][lr]/geolocation/.*"
+      },
+      "Attributes": [
+        {
+          "Name": "ancillary_variables",
+          "Value": "podppd_flag"
+        }
+      ],
+      "_Description": "Ensure the podppd_flag variable is considered an ancillary variable."
+    },
+    {
+      "Applicability": {
+        "Mission": "ICESat2",
+        "ShortNamePath": "ATL03",
+        "VariablePattern": "/gt[123][lr]/geophys_corr/.*"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variables",
+          "Value": "../geolocation/delta_time, ../geolocation/reference_photon_lat, ../geolocation/reference_photon_lon"
+        },
+        {
+          "Name": "subset_control_type",
+          "Value": "coordinates"
+        }
+      ],
+      "_Description": "Provide subset_control_variables for affected variables (DAS-682)."
+    },
+    {
+      "Applicability": {
+        "Mission": "ICESat2",
+        "ShortNamePath": "ATL03",
+        "VariablePattern": "/gt[123][lr]/heights/.*"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variables",
+          "Value": "../geolocation/ph_index_beg, ../geolocation/segment_ph_cnt"
+        },
+        {
+          "Name": "subset_control_type",
+          "Value": "fwd_segment_index"
+        }
+      ],
+      "_Description": "Provide subset_control_variables for affected variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "ICESat2",
+        "ShortNamePath": "ATL03",
+        "VariablePattern": "/gt[123][lr]/geolocation/ph_index_beg"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variable_type",
+          "Value": "segment_index_beg"
+        }
+      ],
+      "_Description": "Provide subset_control_variables for affected variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "ICESat2",
+        "ShortNamePath": "ATL03",
+        "VariablePattern": "/gt[123][lr]/geolocation/ph_index_beg"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variable_type",
+          "Value": "segment_index_cnt"
+        }
+      ],
+      "_Description": "Provide subset_control_variables for affected variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "ICESat2",
+        "ShortNamePath": "ATL08",
+        "VariablePattern": "/gt[123][lr]/signal_photons/.*"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variables",
+          "Value": "../land_segments/ph_ndx_beg, ../land_segments/n_seg_ph"
+        },
+        {
+          "Name": "subset_control_type",
+          "Value": "fwd_segment_index"
+        }
+      ],
+      "_Description": "Provide subset_control_variables for affected variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "ICESat2",
+        "ShortNamePath": "ATL08",
+        "VariablePattern": "/gt[123][lr]/land_segments/ph_ndx_beg"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variable_type",
+          "Value": "segment_index_beg"
+        }
+      ],
+      "_Description": "Provide subset_control_variables for affected variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "ICESat2",
+        "ShortNamePath": "ATL08",
+        "VariablePattern": "/gt[123][lr]/land_segments/n_seg_ph"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variable_type",
+          "Value": "segment_index_cnt"
+        }
+      ],
+      "_Description": "Provide subset_control_variables for affected variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "ICESat2",
+        "ShortNamePath": "ATL1[67]",
+        "VariablePattern": "/$"
+      },
+      "Attributes": [
+        {
+          "Name": "Data_Organization",
+          "Value": "h5_grid"
+        }
+      ]
+    },
+    {
+      "Applicability": {
+        "Mission": "ICESat2",
+        "ShortNamePath": "ATL20",
+        "VariablePattern": "/$"
+      },
+      "Attributes": [
+        {
+          "Name": "Data_Organization",
+          "Value": "h5_grid"
+        }
+      ]
+    },
+    {
+      "Applicability": {
+        "Mission": "SMAP",
+        "ShortNamePath": "SPL3SMP_E",
+        "VariablePattern": "/$"
+      },
+      "Attributes": [
+        {
+          "Name": "Data_Organization",
+          "Value": "h5_grid"
+        }
+      ]
+    },
+    {
+      "Applicability": {
+        "Mission": "GEDI",
+        "ShortNamePath": "GEDI_L[1234][AB]|GEDI0[1234]_[AB]",
+        "VariablePattern": "/$"
+      },
+      "Attributes": [
+        {
+          "Name": "Data_Organization",
+          "Value": "h5_trajectory"
+        }
+      ]
+    },
+    {
+      "Applicability": {
+        "Mission": "GEDI",
+        "ShortNamePath": "GEDI_L1[AB]|GEDI01_[AB]",
+        "VariablePattern": "/BEAM[\\d]+/geolocation/"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variables",
+          "Value": "delta_time, latitude_bin0, longitude_bin0"
+        },
+        {
+          "Name": "subset_control_type",
+          "Value": "coordinates"
+        }
+      ],
+      "_Description": "Reset spatial coordinates for subsetting purposes."
+    },
+    {
+      "Applicability": {
+        "Mission": "GEDI",
+        "ShortNamePath": "GEDI_L2A|GEDI02_A",
+        "VariablePattern": "/BEAM[\\d]+/"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variables",
+          "Value": "lat_lowestmode, lon_lowestmode, delta_time"
+        },
+        {
+          "Name": "subset_control_type",
+          "Value": "coordinates"
+        }
+      ],
+      "_Description": "Reset spatial coordinates for subsetting purposes."
+    },
+    {
+      "Applicability": {
+        "Mission": "GEDI",
+        "ShortNamePath": "GEDI_L2A|GEDI02_A",
+        "VariablePattern": "/BEAM[\\d]+/geolocation/"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variables",
+          "Value": "lat_lowestmode, lon_lowest_mode, delta_time"
+        },
+        {
+          "Name": "subset_control_type",
+          "Value": "coordinates"
+        }
+      ],
+      "_Description": "Reset spatial coordinates for subsetting purposes."
+    },
+    {
+      "Applicability": {
+        "Mission": "GEDI",
+        "ShortNamePath": "GEDI_L1[AB]|GEDI01_[AB]",
+        "VariablePattern": "/BEAM[\\\\d]+/rxwaveform"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variables",
+          "Value": "rx_sample_start_index, rx_sample_count"
+        },
+        {
+          "Name": "subset_control_type",
+          "Value": "fwd_segment_index"
+        }
+      ],
+      "_Description": "Provide index segment subset-control designation for variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "GEDI",
+        "ShortNamePath": "GEDI_L1[AB]|GEDI01_[AB]",
+        "VariablePattern": "/BEAM[\\\\d]+/rx_sample_start_index"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variable_type",
+          "Value": "segment_index_beg"
+        }
+      ],
+      "_Description": "Provide segment beginning index information for variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "GEDI",
+        "ShortNamePath": "GEDI_L1[AB]|GEDI01_[AB]",
+        "VariablePattern": "/BEAM[\\\\d]+/rx_sample_count"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variable_type",
+          "Value": "segment_index_cnt"
+        }
+      ],
+      "_Description": "Provide segment size information for variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "GEDI",
+        "ShortNamePath": "GEDI_L1[AB]|GEDI01_[AB]",
+        "VariablePattern": "/BEAM[\\\\d]+/txwaveform"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_type",
+          "Value": "fwd_segment_index"
+        }
+      ],
+      "_Description": "Provide index segment subset-control designation for variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "GEDI",
+        "ShortNamePath": "GEDI_L1[AB]|GEDI01_[AB]",
+        "VariablePattern": "/BEAM[\\\\d]+/tx_sample_start_index"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variable_type",
+          "Value": "segment_index_beg"
+        }
+      ],
+      "_Description": "Provide segment beginning index information for variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "GEDI",
+        "ShortNamePath": "GEDI_L1[AB]|GEDI01_[AB]",
+        "VariablePattern": "/BEAM[\\\\d]+/tx_sample_count"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variable_type",
+          "Value": "segment_index_cnt"
+        }
+      ],
+      "_Description": "Provide segment size information for variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "GEDI",
+        "ShortNamePath": "GEDI_L2B|GEDI02_B",
+        "VariablePattern": "/BEAM[\\\\d]+/pgap_theta_z"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variables",
+          "Value": "rx_sample_start_index, rx_sample_count"
+        },
+        {
+          "Name": "subset_control_type",
+          "Value": "fwd_segment_index"
+        }
+      ],
+      "_Description": "Provide index segment subset-control designation for variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "GEDI",
+        "ShortNamePath": "GEDI_L2B|GEDI02_B",
+        "VariablePattern": "/BEAM[\\\\d]+/rx_sample_start_index"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variable_type",
+          "Value": "segment_index_beg"
+        }
+      ],
+      "_Description": "Provide segment beginning index information for variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "GEDI",
+        "ShortNamePath": "GEDI_L2B|GEDI02_B",
+        "VariablePattern": "/BEAM[\\\\d]+/rx_sample_count"
+      },
+      "Attributes": [
+        {
+          "Name": "subset_control_variable_type",
+          "Value": "segment_index_cnt"
+        }
+      ],
+      "_Description": "Provide segment size information for variables."
+    },
+    {
+      "Applicability": {
+        "Mission": "TEMPO",
+        "ShortNamePath": "TEMPO_O3PROF_L3",
+        "VariablePattern": "^/(product|support_data)/.*"
+      },
+      "Attributes": [
+        {
+          "Name": "index_dimensions",
+          "Value": "layer"
+        }
+      ],
+      "_Description": "The layer dimension has no coordinate variable. Variables carrying the index_dimensions attribute support subsetting of the named dimension as a 0-based integer index scale."
+    }
+  ]
+}
