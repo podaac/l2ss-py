@@ -30,13 +30,13 @@ import operator
 import os
 import shutil
 import tempfile
+import h5py
+from importlib import metadata as importlib_metadata
 from os import listdir
 from os.path import basename, dirname, isfile, join, realpath
 from pathlib import Path
 
 import geopandas as gpd
-import h5py
-import importlib_metadata
 import netCDF4 as nc
 import numpy as np
 import pandas as pd
