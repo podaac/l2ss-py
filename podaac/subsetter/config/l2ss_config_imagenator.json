@@ -1,6 +1,6 @@
 {
   "Identification": "l2ss_config_for_imagenator",
-  "Version": 1,
+  "Version": 3,
   "CollectionShortNamePath": [
     "/HDF5_GLOBAL/short_name",
     "/NC_GLOBAL/short_name",
@@ -22,7 +22,7 @@
     {
       "Applicability": {
         "Mission": "TEMPO",
-        "ShortNamePath": "^TEMPO_HCHO_L2_V04$",
+        "ShortNamePath": "^TEMPO_HCHO_L2(_NRT)?$",
         "VariablePattern": "^/product/vertical_column$"
       },
       "Attributes": [
@@ -36,7 +36,7 @@
     {
       "Applicability": {
         "Mission": "TEMPO",
-        "ShortNamePath": "^TEMPO_NO2_L2_V04$",
+        "ShortNamePath": "^TEMPO_NO2_L2(_NRT)?$",
         "VariablePattern": "^/product/vertical_column_troposphere$"
       },
       "Attributes": [
@@ -50,7 +50,7 @@
     {
       "Applicability": {
         "Mission": "TEMPO",
-        "ShortNamePath": "^TEMPO_NO2_L2_V04$",
+        "ShortNamePath": "^TEMPO_NO2_L2(_NRT)?$",
         "VariablePattern": "^/product/vertical_column_stratosphere$"
       },
       "Attributes": [
@@ -64,8 +64,8 @@
     {
       "Applicability": {
         "Mission": "TEMPO",
-        "ShortNamePath": "^TEMPO_CLDO4_L2_V04$",
-        "VariablePattern": "^/product/cloud_fraction$"
+        "ShortNamePath": "^TEMPO_CLDO4_L2(_NRT)?$",
+        "VariablePattern": "^/product/(cloud_fraction|cloud_pressure)$"
       },
       "Attributes": [
         {
@@ -73,26 +73,12 @@
           "Value": "/geolocation/solar_zenith_angle"
         }
       ],
-      "_Description": "Include supplemental variables for /product/cloud_fraction as ancillary variables."
+      "_Description": "Include supplemental variables for /product/cloud_fraction and /product/cloud_pressure as ancillary variables."
     },
     {
       "Applicability": {
         "Mission": "TEMPO",
-        "ShortNamePath": "^TEMPO_CLDO4_L2_V04$",
-        "VariablePattern": "^/product/cloud_pressure$"
-      },
-      "Attributes": [
-        {
-          "Name": "ancillary_variables",
-          "Value": "/geolocation/solar_zenith_angle"
-        }
-      ],
-      "_Description": "Include supplemental variables for /product/cloud_pressure as ancillary variables."
-    },
-    {
-      "Applicability": {
-        "Mission": "TEMPO",
-        "ShortNamePath": "^TEMPO_O3TOT_L2_V04$",
+        "ShortNamePath": "^TEMPO_O3TOT_L2$",
         "VariablePattern": "^/product/column_amount_o3$"
       },
       "Attributes": [
@@ -106,7 +92,7 @@
     {
       "Applicability": {
         "Mission": "TEMPO",
-        "ShortNamePath": "^TEMPO_O3TOT_L2_V04$",
+        "ShortNamePath": "^TEMPO_O3TOT_L2$",
         "VariablePattern": "^/product/fc$"
       },
       "Attributes": [
@@ -120,7 +106,7 @@
     {
       "Applicability": {
         "Mission": "TEMPO",
-        "ShortNamePath": "^TEMPO_O3TOT_L2_V04$",
+        "ShortNamePath": "^TEMPO_O3TOT_L2$",
         "VariablePattern": "^/product/uv_aerosol_index$"
       },
       "Attributes": [
@@ -134,8 +120,8 @@
     {
       "Applicability": {
         "Mission": "TEMPO",
-        "ShortNamePath": "^TEMPO_O3PROF_L2_V04$",
-        "VariablePattern": "^/product/total_ozone_column$"
+        "ShortNamePath": "^TEMPO_O3PROF_L2$",
+        "VariablePattern": "^/product/(total_ozone_column|troposphere_ozone_column)$"
       },
       "Attributes": [
         {
@@ -143,21 +129,21 @@
           "Value": "/support_data/eff_cloud_fraction, /geolocation/solar_zenith_angle, /geolocation/viewing_zenith_angle, /qa_statistics/fit_RMS, /qa_statistics/avg_residuals, /qa_statistics/exit_status"
         }
       ],
-      "_Description": "Include supplemental variables for /product/total_ozone_column as ancillary variables."
+      "_Description": "Include supplemental variables for /product/total_ozone_column and /product/troposphere_ozone_column as ancillary variables."
     },
     {
       "Applicability": {
         "Mission": "TEMPO",
-        "ShortNamePath": "^TEMPO_O3PROF_L2_V04$",
-        "VariablePattern": "^/product/troposphere_ozone_column$"
+        "ShortNamePath": "^TEMPO_O3PROF_L2$",
+        "VariablePattern": "^/product/ozone_profile$"
       },
       "Attributes": [
         {
           "Name": "ancillary_variables",
-          "Value": "/support_data/eff_cloud_fraction, /geolocation/solar_zenith_angle, /geolocation/viewing_zenith_angle, /qa_statistics/fit_RMS, /qa_statistics/avg_residuals, /qa_statistics/exit_status"
+          "Value": "/geolocation/viewing_zenith_angle, /support_data/eff_cloud_fraction, /geolocation/solar_zenith_angle"
         }
       ],
-      "_Description": "Include supplemental variables for /product/troposphere_ozone_column as ancillary variables."
+      "_Description": "Include supplemental variables for /product/ozone_profile as ancillary variables."
     },
     {
       "Applicability": {
