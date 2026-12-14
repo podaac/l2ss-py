@@ -37,7 +37,7 @@ def test_varinfo_results_filtered_to_existing_variables():
 
 
 def _write_tempo_like_granule(path):
-    """Grouped granule shaped like a TEMPO V04 HCHO product, with no short_name metadata."""
+    """Grouped granule shaped like a TEMPO HCHO product, with no short_name metadata."""
     import netCDF4 as nc
     import numpy as np
 
@@ -75,11 +75,23 @@ def test_varinfo_config_override_applies_with_short_name(tmp_path):
     _write_tempo_like_granule(granule)
 
     result = variables_utils.get_varinfo_required_variables(
-        granule, ["/product/vertical_column"], _TEMPO_VARS, short_name="TEMPO_HCHO_L2_V04"
+        granule, ["/product/vertical_column"], _TEMPO_VARS, short_name="TEMPO_HCHO_L2"
     )
 
     assert _OVERRIDE_ANCILLARY <= result
     assert "/support_data/terrain_height" not in result
+
+
+def test_varinfo_config_override_applies_to_nrt_short_name(tmp_path):
+    """The config also matches the near-real-time collection (_NRT suffix)."""
+    granule = str(tmp_path / "granule.nc")
+    _write_tempo_like_granule(granule)
+
+    result = variables_utils.get_varinfo_required_variables(
+        granule, ["/product/vertical_column"], _TEMPO_VARS, short_name="TEMPO_HCHO_L2_NRT"
+    )
+
+    assert _OVERRIDE_ANCILLARY <= result
 
 
 def test_varinfo_config_override_ignored_without_matching_short_name(tmp_path):
@@ -87,7 +99,7 @@ def test_varinfo_config_override_ignored_without_matching_short_name(tmp_path):
     granule = str(tmp_path / "granule.nc")
     _write_tempo_like_granule(granule)
 
-    for short_name in (None, "TEMPO_NO2_L2_V04", "SOME_OTHER_COLLECTION"):
+    for short_name in (None, "TEMPO_NO2_L2", "TEMPO_HCHO_L2_V04", "SOME_OTHER_COLLECTION"):
         result = variables_utils.get_varinfo_required_variables(
             granule, ["/product/vertical_column"], _TEMPO_VARS, short_name=short_name
         )
@@ -148,9 +160,9 @@ def test_subset_varinfo_is_opt_in(tmp_path):
         _subset_tempo(granule, default_out)
         assert spy.call_count == 0
 
-        _subset_tempo(granule, enabled_out, use_varinfo=True, short_name="TEMPO_HCHO_L2_V04")
+        _subset_tempo(granule, enabled_out, use_varinfo=True, short_name="TEMPO_HCHO_L2")
         assert spy.call_count == 1
-        assert spy.call_args.kwargs["short_name"] == "TEMPO_HCHO_L2_V04"
+        assert spy.call_args.kwargs["short_name"] == "TEMPO_HCHO_L2"
 
     default_vars = _output_variables(default_out)
     enabled_vars = _output_variables(enabled_out)
