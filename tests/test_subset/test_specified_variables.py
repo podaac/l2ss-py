@@ -13,6 +13,7 @@ class VariableTestCase(NamedTuple):
     input: str
     want_var: set[str]
     want_coord: set[str]
+    use_varinfo: bool = False
 
 
 _test_table: list[VariableTestCase] = [
@@ -120,7 +121,21 @@ _test_table: list[VariableTestCase] = [
             "/geolocation/viewing_azimuth_angle",
         },
         want_coord={"/mirror_step", "/xtrack", "/geolocation/latitude", "/geolocation/longitude",
+                    "/geolocation/time"},
+    ),
+    # With earthdata-varinfo, the CF `bounds` reference of the coordinates is
+    # kept as well, so latitude_bounds is retained.
+    VariableTestCase(
+        input="TEMPO_HCHO_L2_V01_20240110T170237Z_S005G08.nc",
+        want_var={
+            "/support_data/amf_cloud_fraction",
+            "/geolocation/longitude_bounds",
+            "/support_data/amf_cloud_pressure",
+            "/geolocation/viewing_azimuth_angle",
+        },
+        want_coord={"/mirror_step", "/xtrack", "/geolocation/latitude", "/geolocation/longitude",
                     "/geolocation/time", "/geolocation/latitude_bounds"},
+        use_varinfo=True,
     ),
     VariableTestCase(
         input="VIIRS_NPP-NAVO-L2P-v3.0.nc",
@@ -141,7 +156,7 @@ _test_table: list[VariableTestCase] = [
 ]
 
 
-@pytest.mark.parametrize("case", _test_table, ids=lambda c: c.input)
+@pytest.mark.parametrize("case", _test_table, ids=lambda c: f"{c.input}-varinfo" if c.use_varinfo else c.input)
 def test_specified_variables(case, data_dir: str, tmp_path: Path):
     """
     Test that the variables which are specified when calling the subset
@@ -156,6 +171,7 @@ def test_specified_variables(case, data_dir: str, tmp_path: Path):
         bbox=np.array(((-180, 180), (-90, 90))),
         output_file=output_path,
         variables=list(case.want_var),  # only specify wanted data variables
+        use_varinfo=case.use_varinfo,
     )
 
     with xr.open_datatree(output_path, decode_times=False, decode_coords=False) as out_tree:

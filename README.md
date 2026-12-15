@@ -58,7 +58,7 @@ Python interpreter
 
 ```
 $ l2ss-py --help
-usage: l2ss-py [-h] [--bbox BBOX BBOX BBOX BBOX] [--variables VARIABLES [VARIABLES ...]] [--min-time MIN_TIME] [--max-time MAX_TIME] [--cut] [--shapefile SHAPEFILE] [--pixel_subset] [--vertical-var VERTICAL_VAR] [--vertical-min VERTICAL_MIN] [--vertical-max VERTICAL_MAX]
+usage: l2ss-py [-h] [--bbox BBOX BBOX BBOX BBOX] [--variables VARIABLES [VARIABLES ...]] [--min-time MIN_TIME] [--max-time MAX_TIME] [--cut] [--shapefile SHAPEFILE] [--pixel_subset] [--vertical-var VERTICAL_VAR] [--vertical-min VERTICAL_MIN] [--vertical-max VERTICAL_MAX] [--use-varinfo] [--short-name SHORT_NAME]
                input_file output_file
 
 Run l2ss-py
@@ -85,6 +85,9 @@ options:
                         Minimum value for vertical subsetting (inclusive)
   --vertical-max VERTICAL_MAX
                         Maximum value for vertical subsetting (inclusive)
+  --use-varinfo         If provided, use earthdata-varinfo during variable subsetting to also keep variables referenced by the requested variables (bounds, grid_mapping, ancillary_variables, cell_measures, ...)
+  --short-name SHORT_NAME
+                        Collection short name, used for collection-specific variable-dependency overrides when --use-varinfo is set. If omitted, it is read from the granule's metadata when possible
 ```
 
 #### Additional subsetting options
@@ -94,6 +97,8 @@ The following options are also recorded in the output file's metadata history fo
 - `--variables` (variable subsetting)
 - `--vertical-var`, `--vertical-min`, `--vertical-max` (vertical subsetting)
 - `--cut`, `--pixel_subset`, `--shapefile`, and `--bbox` (spatial subsetting)
+
+`--use-varinfo` and `--short-name` are not recorded in the history. `--use-varinfo` is off by default; in Harmony it is enabled with the `use_varinfo` extra argument (`extraArgs`), in the same way as `cut`. `--short-name` selects collection-specific overrides from `podaac/subsetter/config/l2ss_config_imagenator.json` when variables are subset with `--use-varinfo`. In Harmony, the collection short name is taken from the request automatically.
 
 All subsetting parameters used in a run are included in the output file's `history` and `history_json` attributes.
 

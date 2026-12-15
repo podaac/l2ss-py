@@ -199,6 +199,17 @@ class L2SubsetterService(BaseHarmonyAdapter):
             except (KeyError, AttributeError, TypeError):
                 subset_params["cut"] = True
 
+            try:
+                use_varinfo = message.extraArgs["use_varinfo"]
+            except (KeyError, AttributeError, TypeError):
+                use_varinfo = False
+            if isinstance(use_varinfo, str):
+                use_varinfo = use_varinfo.strip().lower() in ("true", "1", "yes")
+            subset_params["use_varinfo"] = bool(use_varinfo)
+
+            if source.shortName:
+                subset_params["short_name"] = source.shortName
+
             if source.variables:
                 subset_params["variables"] = [variable.name for variable in source.process("variables")]
 
