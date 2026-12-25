@@ -46,29 +46,20 @@ def create_geospatial_bounds(dataset, lon_var_names, lat_var_names):
     if lon.ndim != 2 or lat.ndim != 2:
         return None
     nrows, ncols = lon.shape
-    points = [
-        (
-            float(coordinate_utils.remove_scale_offset(lon[0, 0], lon_scale, lon_offset)),
-            float(coordinate_utils.remove_scale_offset(lat[0, 0], lat_scale, lat_offset)),
-        ),
-        (
-            float(coordinate_utils.remove_scale_offset(lon[nrows - 1, 0], lon_scale, lon_offset)),
-            float(coordinate_utils.remove_scale_offset(lat[nrows - 1, 0], lat_scale, lat_offset)),
-        ),
-        (
-            float(coordinate_utils.remove_scale_offset(lon[nrows - 1, ncols - 1], lon_scale, lon_offset)),
-            float(coordinate_utils.remove_scale_offset(lat[nrows - 1, ncols - 1], lat_scale, lat_offset)),
-        ),
-        (
-            float(coordinate_utils.remove_scale_offset(lon[0, ncols - 1], lon_scale, lon_offset)),
-            float(coordinate_utils.remove_scale_offset(lat[0, ncols - 1], lat_scale, lat_offset)),
-        ),
-    ]
+    corners = [(0, 0), (nrows - 1, 0), (nrows - 1, ncols - 1), (0, ncols - 1)]
+    # Compare with the fill value before scaling, because the fill value is stored unscaled
     if any(
-        np.isnan(point[0]) or np.isnan(point[1]) or point[0] == lon_fill_value or point[1] == lat_fill_value
-        for point in points
+        np.isnan(lon[corner]) or np.isnan(lat[corner]) or lon[corner] == lon_fill_value or lat[corner] == lat_fill_value
+        for corner in corners
     ):
         return None
+    points = [
+        (
+            float(coordinate_utils.remove_scale_offset(lon[corner], lon_scale, lon_offset)),
+            float(coordinate_utils.remove_scale_offset(lat[corner], lat_scale, lat_offset)),
+        )
+        for corner in corners
+    ]
     sorted_points = _ensure_counter_clockwise(points)
     wkt_polygon = (
         f"POLYGON(({sorted_points[0][0]:.5f} {sorted_points[0][1]:.5f}, "
@@ -83,13 +74,13 @@ def create_geospatial_bounds(dataset, lon_var_names, lat_var_names):
 def _shoelace_area(points):
     """Computes the signed area of a polygon."""
     x, y = np.array(points)[:, 0], np.array(points)[:, 1]
-    return 0.5 * np.sum(x[:-1] * y[1:] - x[1:] * y[:-1])
+    return 0.5 * np.sum(x * np.roll(y, -1) - np.roll(x, -1) * y)
 
 
 def _ensure_counter_clockwise(points):
     """Ensures the points are ordered counterclockwise."""
     area = _shoelace_area(points)
-    if area > 0:
+    if area < 0:
         return points[::-1]
     return points
 
@@ -103,7 +94,10 @@ def get_east_west_lon(dataset, lon_var_name):
     if lon_2d is None:
         return None, None
     lon_flat = lon_2d.values.flatten()
-    lon_flat = lon_flat[~np.isnan(lon_flat)]
+    lon_flat = lon_flat[~np.isnan(lon_flat) & (lon_flat != lon_2d.attrs.get("_FillValue"))]
+    lon_flat = coordinate_utils.remove_scale_offset(
+        lon_flat, lon_2d.attrs.get("scale_factor", 1.0), lon_2d.attrs.get("add_offset", 0.0)
+    )
     lon_flat = lon_flat[(lon_flat >= -180) & (lon_flat <= 360)]
     if lon_flat.size == 0:
         return None, None
