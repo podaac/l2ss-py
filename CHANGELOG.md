@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Spatial subsetting of a granule that lies entirely north of the equator and has no latitude `valid_min` no longer treats latitude as a 0 --> 180 range, which turned a negative southern bound into a bound above 90 and returned no data.
 - [issue/467] (https://github.com/podaac/l2ss-py/issues/467) Fix edge case for subsetting TEMPO Level 1 radiance data
+- [issue/484](https://github.com/podaac/l2ss-py/issues/484) `geospatial_bounds` no longer contains scaled fill values (such as -21474.83647) as coordinates when a corner of the subsetted swath is empty. Longitudes stored as scaled integers are converted to degrees before the bounds are computed, and swath corners are always written counterclockwise.
 ### Security
 
 
